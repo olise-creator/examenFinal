@@ -25,7 +25,7 @@ namespace CalendrierAvent.ViewModels
         public int Id => _case.Id;
 
         [Required(ErrorMessage = "Le jour est requis.")]
-        [RegularExpression(@"^\d$" ,ErrorMessage = "Le jour doit etre un chiffre.")]
+        [RegularExpression(@"^\d+$" ,ErrorMessage = "Le jour doit etre un chiffre.")]
 
         public int Jour
         {
