@@ -27,9 +27,8 @@ namespace CalendrierAvent.Views
     public sealed partial class GestionCasesPage : Page
 
     {
-       
-
-        public GestionCasesViewModel ViewModel;
+      
+        public GestionCasesViewModel ViewModel { get; }
         public GestionCasesPage()
         {
 
@@ -43,6 +42,11 @@ namespace CalendrierAvent.Views
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(FormulaireCasePage));
+        }
+
+        private void Button_Click_1(object sender, RoutedEventArgs e)
         {
 
         }

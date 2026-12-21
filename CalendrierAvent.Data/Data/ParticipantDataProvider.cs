@@ -38,6 +38,16 @@ namespace CalendrierAvent.Data.Data
                 .ToList();
         }
 
+        public void AssignerEquipe(int participantID,int equipeId)
+        {
+            Participant participant = _context.Participants.Find(participantID);
+            if (participant != null)
+            {
+                participant.EquipeId = equipeId;
+                _context.SaveChanges();
+            }
+        }
+
         /// <summary>
         /// Retire un participant de son équipe : sa clé étrangère (EquipeId) est mise à null.
         /// Le participant reste dans la base de données. Si le participant n'existe pas, on ne fait rien.

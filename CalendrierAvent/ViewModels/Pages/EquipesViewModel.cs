@@ -72,6 +72,7 @@ namespace CalendrierAvent.ViewModels.Pages
                 }
             }
         }
+        
 
         /// <summary>
         /// Crée le ViewModel de la page des équipes
@@ -158,7 +159,12 @@ namespace CalendrierAvent.ViewModels.Pages
         /// </summary>
         public void AssignerParticipant()
         {
-            throw new NotImplementedException();
+            if (ParticipantAAssigner == null) {
+                return;
+            }
+            EquipeSelectionnee.Membres.Add(ParticipantAAssigner);
+            ChargerDonnees();
+                
         }
 
         /// <summary>

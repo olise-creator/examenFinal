@@ -17,6 +17,7 @@ namespace CalendrierAvent.Data.Models
 
         public int Points { get; set; }
 
+        public List<Ouverture>Ouvertures { get; set; }
         // TODO: Question 7 : relation N:M avec Participant
     }
 }

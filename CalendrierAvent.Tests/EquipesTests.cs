@@ -24,5 +24,42 @@ namespace CalendrierAvent.Tests
 
             return context;
         }
+        [Fact]
+        public void SuppressionsEquipe()
+        {
+            // Partcipant
+            Participant rohan = new Participant();
+            rohan.Prenom = "rohan";
+            rohan.Nom = "rocoder";
+            //Equipe
+            Equipe barca = new Equipe();
+            barca.Nom = "FCBarcelone";
+
+           
+            rohan.Equipe = barca;
+
+
+            CreerContexte().Equipes.Add(barca);
+            CreerContexte().SaveChanges();
+            CreerContexte().ChangeTracker.Clear();
+            //dataprovider
+            EquipeDataProvider equipe = new EquipeDataProvider(CreerContexte());
+
+
+            // Act
+            equipe.SupprimerEquipe(barca.Id);
+            CreerContexte().ChangeTracker.Clear();
+
+            // Assert
+            Assert.Empty(CreerContexte().Equipes.ToList());
+
+            Participant? participantdanslabd = CreerContexte().Participants.FirstOrDefault(p => p.Id == rohan.Id);
+            Assert.NotNull(participantdanslabd);
+            Assert.Equal("rohan", rohan.Prenom);
+
+            CreerContexte().Database.CloseConnection();
+            CreerContexte().Dispose();
+        }
+
     }
 }

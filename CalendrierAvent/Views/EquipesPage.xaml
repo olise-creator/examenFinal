@@ -161,7 +161,7 @@
                                 Height="180"
                                 Margin="0,8"
                                 AutomationProperties.Name="Membres de l'équipe"
-                                ItemsSource="{x:Bind ViewModel.MembresEquipe, Mode=OneWay}"
+                                ItemsSource="{x:Bind ViewModel.EquipeSelectionnee.Membres, Mode=OneWay}"
                                 SelectedItem="{x:Bind ViewModel.MembreSelectionne, Mode=TwoWay}"
                                 SelectionMode="Single">
                                 <ListView.ItemTemplate>

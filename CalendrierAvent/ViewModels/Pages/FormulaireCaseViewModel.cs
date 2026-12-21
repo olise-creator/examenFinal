@@ -39,7 +39,17 @@ namespace CalendrierAvent.ViewModels.Pages
         /// <returns>Vrai si la case a été ajoutée, faux si elle n'est pas valide ou si l'ajout est refusé</returns>
         public bool Enregistrer()
         {
-            return false;
+            if (!NouvelleCase.EstValide) { 
+                return false;
+            }
+            Case casejouter=new Case();
+            casejouter.Titre = NouvelleCase.Titre;
+            casejouter.Description = NouvelleCase.Description;
+            casejouter.Jour = NouvelleCase.Jour;
+            casejouter.Type = NouvelleCase.Type;
+            casejouter.Points= NouvelleCase.Points;
+            return _caseDataProvider.AjouterCase(casejouter);
         }
+
     }
 }

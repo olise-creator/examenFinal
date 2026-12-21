@@ -35,7 +35,17 @@ namespace CalendrierAvent.Data.Data
         /// <returns>Vrai si l'équipe a été supprimée, faux si elle n'existe pas</returns>
         public bool SupprimerEquipe(int equipeId)
         {
-            throw new NotImplementedException();
+            Equipe equipe = _context.Equipes.Find(equipeId);
+            if (equipe == null)
+            {
+                return false;
+            }
+            else {
+                _context.Equipes.Remove(equipe);
+                _context.SaveChanges();
+                return true;
+            }
+
         }
     }
 }

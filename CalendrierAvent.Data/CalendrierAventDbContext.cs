@@ -79,6 +79,23 @@ namespace CalendrierAvent.Data
                 .OnDelete(DeleteBehavior.SetNull);
 
             // TODO: Question 7 : relation N:M Participant – Case
+            modelBuilder.Entity<Ouverture>()
+                .HasKey(o => new { o.CaseId, o.ParticipantId, o.dateOuverture });
+
+
+            modelBuilder.Entity<Case>()
+               .HasMany(c => c.Ouvertures)
+               .WithOne(o => o.Case)
+               .HasForeignKey(o=>o.CaseId)
+               .OnDelete(DeleteBehavior.Cascade); 
+               
+
+            modelBuilder.Entity<Participant>()
+                .HasMany(p => p.Ouvertures)
+                .WithOne(o => o.Participant)
+                .HasForeignKey(o=>o.ParticipantId)
+                .OnDelete(DeleteBehavior.Cascade);
+                
         }
     }
 }

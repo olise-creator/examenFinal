@@ -62,7 +62,14 @@
                             <NumberBox
                                 Header="Jour (1 à 24)"
                                 SpinButtonPlacementMode="Inline"
-                                Value="{x:Bind ViewModel.NouvelleCase.Jour}" />
+                                Value="{x:Bind ViewModel.NouvelleCase.Jour,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" />
+                            <ItemsView 
+                                  ItemsSource="{x:Bind ViewModel.NouvelleCase.GetErrors('Jour'), Mode=OneWay}" 
+                                  Foreground="Coral">       
+                                <ItemsView.Resources>
+                                    <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent"/>
+                                </ItemsView.Resources>
+                            </ItemsView>
                         </StackPanel>
 
                         <StackPanel>
@@ -70,7 +77,14 @@
                                 Header="Titre"
                                 MaxLength="50"
                                 PlaceholderText="Ex. : Biscuits au gingembre"
-                                Text="{x:Bind ViewModel.NouvelleCase.Titre}" />
+                                Text="{x:Bind ViewModel.NouvelleCase.Titre,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" />
+                            <ItemsView 
+                                  ItemsSource="{x:Bind ViewModel.NouvelleCase.GetErrors('Titre'), Mode=OneWay}" 
+                                  Foreground="Coral">   
+                                <ItemsView.Resources>
+                                    <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent"/>
+                                </ItemsView.Resources>
+                            </ItemsView>
                         </StackPanel>
 
                         <TextBox
