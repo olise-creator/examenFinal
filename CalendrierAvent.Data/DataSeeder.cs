@@ -54,6 +54,13 @@ namespace CalendrierAvent.Data
             {
                 return;
             }
+            _context.Participants.AddRange(
+                new Participant { Prenom = "therese", Nom = "Diatta", EquipeId = 1, Equipe = new Equipe { Nom = "Techniques de l'informatique" } },
+                new Participant { Prenom = "yacine", Nom = "Diallo", EquipeId = 2, Equipe = new Equipe { Nom = "Sciences de la nature" } },
+                new Participant { Prenom = "raphaelle", Nom = "Diatta", EquipeId = null, Equipe = null },
+                new Participant { Prenom = "Ruddy", Nom = "Diatta", EquipeId = null, Equipe = null }
+                );
+            _context.SaveChanges();
         }
 
         /// <summary>

@@ -41,6 +41,11 @@
   <ItemGroup>
     <ProjectReference Include="..\CalendrierAvent.Data\CalendrierAvent.Data.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\GestionsCasesPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
 
   <!--
     Defining the "HasPackageAndPublishMenuAddedByProject" property here allows the Solution

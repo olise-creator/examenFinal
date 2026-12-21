@@ -21,7 +21,7 @@ namespace CalendrierAvent.Data.Data
         /// <returns>La liste des cases</returns>
         public List<Case> GetCases()
         {
-            return new List<Case>();
+            return _context.Cases.OrderBy(c=>c.Jour).ToList();
         }
 
         /// <summary>
