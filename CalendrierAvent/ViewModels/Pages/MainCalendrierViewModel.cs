@@ -127,6 +127,12 @@ namespace CalendrierAvent.ViewModels.Pages
 
             TotalPoints = _caseDataProvider.GetTotalPoints(ParticipantSelectionne.Id);
         }
+        /// <summary>
+        /// permet aux participants de voir si une case est ouverte
+        /// </summary>
+        /// <param name="equipe">case affiché sur le calendrier avec son etat si elle est ouverte on ne peut pas l'ouvrir (Include)</param>
+        /// <returns>retourne vrai si elle ouverte ouverte et faux si elle ne l'est pas </returns>
+
 
         public bool OuvrirCase(CaseCalendrierViewModel caseVM)
         {
